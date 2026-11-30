@@ -1,0 +1,1857 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portofolio Faiz Aryasatya — Software Engineer dan Bisnis Digital. Satu halaman, bersih, dan cepat.">
+<meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
+<title>Faiz Aryasatya — Pengembang Frontend</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121513'/%3E%3Ctext x='30' y='43' font-family='monospace' font-size='30' fill='%23f7f6f2' text-anchor='middle'%3Ef%3C/text%3E%3Ccircle cx='45' cy='39' r='3.5' fill='%235eead4'/%3E%3C/svg%3E">
+
+<!--
+  ============================================================
+  PORTOFOLIO — SATU BERKAS
+  ------------------------------------------------------------
+  Semua ada di file ini: HTML, CSS, dan isi.
+  Hanya satu foto pendamping (images/fotopor-tan.webp).
+  Tidak ada JavaScript, tanpa dependensi.
+
+  CARA MENGUBAH:
+  - Ganti "Faiz Aryasatya", "faizarya.stt@gmail.com", dan teks lain
+    langsung di bawah.
+  - Warna utama: lihat variabel di :root (bagian <style>).
+  - Tema gelap mengikuti pengaturan sistem secara otomatis.
+  ============================================================
+-->
+
+<style>
+  /* ---------- dasar & warna ---------- */
+  :root {
+    color-scheme: light dark;
+    --kertas: #f7f6f2;
+    --tinta: #121513;
+    --redup: #69706b;
+    --garis: #dedbd3;
+    --aksen: #0e7a5f;
+    --aksen-teks: #ffffff;
+    --aksen-isi: rgba(14, 122, 95, .06);
+    --grid: rgba(18, 21, 19, .05);
+    --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Code", "JetBrains Mono", ui-monospace, Consolas, "Courier New", monospace;
+    --wadah: 1080px;
+    --napas: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --kertas: #0b0d0c;
+      --tinta: #e8ebe6;
+      --redup: #8b948d;
+      --garis: #232925;
+      --aksen: #5eead4;
+      --aksen-teks: #06251f;
+      --aksen-isi: rgba(94, 234, 212, .06);
+      --grid: rgba(232, 235, 230, .04);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 108px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--kertas);
+    color: var(--tinta);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* grid halus, memudar ke bawah */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, #000 20%, transparent 78%);
+  }
+
+  ::selection { background: var(--aksen); color: var(--aksen-teks); }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--aksen);
+    outline-offset: 3px;
+  }
+
+  .wadah {
+    position: relative;
+    z-index: 1;
+    max-width: var(--wadah);
+    margin-inline: auto;
+    padding-inline: var(--napas);
+  }
+
+  /* ---------- lompat ke konten ---------- */
+  .lewati {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    background: var(--tinta);
+    color: var(--kertas);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: .7rem 1rem;
+    text-decoration: none;
+  }
+  .lewati:focus { top: 1rem; }
+
+  /* ---------- navigasi mengambang ---------- */
+  .nav {
+    --nav-atas: clamp(.6rem, 1.5vw, 1rem);
+    --nav-atas-kecil: .4rem;
+    --nav-lebar: min(calc(100% - 2rem), var(--wadah));
+    --nav-lebar-kecil: min(calc(100% - 2rem), 720px);
+    position: sticky;
+    top: var(--nav-atas);
+    z-index: 50;
+    width: var(--nav-lebar);
+    margin: clamp(.6rem, 1.5vw, 1rem) auto 0;
+    border: 1px solid var(--garis);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--kertas) 94%, transparent);
+    /* tanpa backdrop-filter: menghindari repaint berat tiap frame saat scroll */
+    box-shadow: 0 14px 38px rgb(0 0 0 / .07), 0 2px 8px rgb(0 0 0 / .04);
+  }
+  @media (prefers-color-scheme: dark) {
+    .nav { box-shadow: 0 16px 44px rgb(0 0 0 / .42); }
+  }
+
+  /* saat scroll: kapsul menyempit ke tengah, memuai lagi di posisi atas */
+  @supports (animation-timeline: scroll()) {
+    .nav {
+      animation: nav-mengecil linear both;
+      animation-timeline: scroll(root block);
+      animation-range-start: 0px;
+      animation-range-end: 360px;
+    }
+    @keyframes nav-mengecil {
+      from {
+        top: var(--nav-atas);
+        width: var(--nav-lebar);
+      }
+      to {
+        top: var(--nav-atas-kecil);
+        width: var(--nav-lebar-kecil);
+      }
+    }
+    @media (prefers-color-scheme: dark) {
+      @keyframes nav-mengecil {
+        from {
+          top: var(--nav-atas);
+          width: var(--nav-lebar);
+        }
+        to {
+          top: var(--nav-atas-kecil);
+          width: var(--nav-lebar-kecil);
+        }
+      }
+    }
+  }
+
+  .nav-isi {
+    padding-inline: clamp(1rem, 2vw, 1.5rem);
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(.6rem, 1.4vw, 1.6rem);
+    min-width: 0;
+  }
+
+  .merk {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .merk span { color: var(--aksen); }
+
+  .nav-tautan {
+    display: flex;
+    align-items: center;
+    gap: clamp(.7rem, 1.2vw, 1.6rem);
+    min-width: 0;
+  }
+  .nav-tautan a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--redup);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-tautan a:hover {
+    color: var(--tinta);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--aksen);
+  }
+
+  .nav-status {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: .45rem;
+    margin: 0;
+    padding: .35rem .6rem;
+    border: 1px solid var(--garis);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--redup);
+    white-space: nowrap;
+  }
+
+  .titik {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--aksen);
+    box-shadow: 0 0 0 0 var(--aksen-isi);
+    animation: denyut 2.6s ease-in-out infinite;
+    flex: none;
+  }
+  @keyframes denyut {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+  }
+
+  /* ---------- pilih bahasa (tanpa JavaScript) ---------- */
+  .bahasa-kontol {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .bahasa {
+    position: relative;
+    flex: none;
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+  .bahasa-tombol {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    border: 1px solid var(--garis);
+    border-radius: 50%;
+    background: var(--aksen-isi);
+    color: var(--aksen);
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+  }
+  .bahasa-tombol:hover {
+    background: var(--aksen);
+    border-color: var(--aksen);
+    color: var(--aksen-teks);
+    transform: rotate(-8deg);
+  }
+  #bahasa-id:checked ~ header .bahasa .ke-id,
+  #bahasa-en:checked ~ header .bahasa .ke-en,
+  #bahasa-ar:checked ~ header .bahasa .ke-ar,
+  #bahasa-ja:checked ~ header .bahasa .ke-ja,
+  #bahasa-ru:checked ~ header .bahasa .ke-ru,
+  #bahasa-zh:checked ~ header .bahasa .ke-zh { display: grid; }
+  .bahasa-kontol:focus-visible ~ header .bahasa {
+    outline: 2px solid var(--aksen);
+    outline-offset: 3px;
+    border-radius: 50%;
+  }
+  .ter-en,
+  .ter-ar,
+  .ter-ja,
+  .ter-ru,
+  .ter-zh { display: none; }
+  #bahasa-en:checked ~ * .ter-id,
+  #bahasa-ar:checked ~ * .ter-id,
+  #bahasa-ja:checked ~ * .ter-id,
+  #bahasa-ru:checked ~ * .ter-id,
+  #bahasa-zh:checked ~ * .ter-id { display: none; }
+  #bahasa-en:checked ~ * .ter-en,
+  #bahasa-ar:checked ~ * .ter-ar,
+  #bahasa-ja:checked ~ * .ter-ja,
+  #bahasa-ru:checked ~ * .ter-ru,
+  #bahasa-zh:checked ~ * .ter-zh { display: revert; }
+  [lang="ar"] { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+  [lang="ja"] { font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, "Segoe UI", sans-serif; }
+  [lang="ru"] { font-family: "Segoe UI", Arial, sans-serif; }
+  [lang="zh"] { font-family: "Microsoft YaHei", "PingFang SC", "SimHei", "Segoe UI", sans-serif; }
+
+  /* label vertikal di tepi kiri */
+  .sisi {
+    position: fixed;
+    left: 18px;
+    top: 50%;
+    z-index: 5;
+    margin: 0;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    line-height: 2.1;
+    letter-spacing: .28em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+  .sisi span { display: block; }
+  .sisi-nama { color: var(--redup); }
+  .sisi-meta {
+    color: var(--redup);
+    opacity: .62;
+    letter-spacing: .22em;
+  }
+
+  /* ---------- sampul ---------- */
+  .hero {
+    position: relative;
+    padding-top: clamp(4.5rem, 10vw, 8rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(38rem 24rem at 82% 8%, var(--aksen-isi), transparent 70%);
+  }
+
+  .label {
+    margin: 0 0 1.2rem;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--aksen);
+  }
+
+  /* efek mengetik pada label utama — CSS murni, 4 frasa bergiliran, berulang */
+  .label .ketik {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .label .ketik-pengantar { white-space: pre; }
+  .label .ketik-putaran {
+    display: inline-grid;
+    vertical-align: baseline;
+  }
+  .label .ketik-item {
+    grid-area: 1 / 1;
+    justify-self: start;
+    position: relative;
+    white-space: nowrap;
+  }
+  .label .ketik-teks {
+    display: inline-block;
+    clip-path: inset(0 100% 0 0);
+    animation: ketik-putar 16s infinite;
+  }
+  .label .ketik-kursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    pointer-events: none;
+    animation: kursor-putar 16s infinite;
+  }
+  .label .ketik-kursor::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: currentColor;
+    animation: kursor-ketik .6s step-end infinite;
+  }
+  .label .ketik-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .label .ketik-item:nth-child(2) .ketik-teks,
+  .label .ketik-item:nth-child(2) .ketik-kursor { animation-delay: -4s; }
+  .label .ketik-item:nth-child(3) .ketik-teks,
+  .label .ketik-item:nth-child(3) .ketik-kursor { animation-delay: -8s; }
+  .label .ketik-item:nth-child(4) .ketik-teks,
+  .label .ketik-item:nth-child(4) .ketik-kursor { animation-delay: -12s; }
+  .label .ketik-rtl .ketik-teks { animation-name: ketik-putar-rtl; }
+  .label .ketik-rtl .ketik-kursor {
+    left: auto;
+    right: 0;
+    animation-name: kursor-putar-rtl;
+  }
+  @keyframes ketik-putar {
+    0%   { clip-path: inset(0 100% 0 0); animation-timing-function: steps(var(--n, 17), end); }
+    12%  { clip-path: inset(0 0 0 0); }
+    20%  { clip-path: inset(0 0 0 0); animation-timing-function: steps(var(--n, 17), end); }
+    25%  { clip-path: inset(0 100% 0 0); }
+    100% { clip-path: inset(0 100% 0 0); }
+  }
+  @keyframes kursor-putar {
+    0%   { left: 0; opacity: 1; animation-timing-function: steps(var(--n, 17), end); }
+    12%  { left: 100%; opacity: 1; }
+    20%  { left: 100%; opacity: 1; animation-timing-function: steps(var(--n, 17), end); }
+    25%  { left: 0; opacity: 0; }
+    100% { left: 0; opacity: 0; }
+  }
+  @keyframes ketik-putar-rtl {
+    0%   { clip-path: inset(0 0 0 100%); animation-timing-function: steps(var(--n, 12), end); }
+    12%  { clip-path: inset(0 0 0 0); }
+    20%  { clip-path: inset(0 0 0 0); animation-timing-function: steps(var(--n, 12), end); }
+    25%  { clip-path: inset(0 0 0 100%); }
+    100% { clip-path: inset(0 0 0 100%); }
+  }
+  @keyframes kursor-putar-rtl {
+    0%   { right: 0; opacity: 1; animation-timing-function: steps(var(--n, 12), end); }
+    12%  { right: 100%; opacity: 1; }
+    20%  { right: 100%; opacity: 1; animation-timing-function: steps(var(--n, 12), end); }
+    25%  { right: 0; opacity: 0; }
+    100% { right: 0; opacity: 0; }
+  }
+  @keyframes kursor-ketik {
+    50% { opacity: 0; }
+  }
+
+  .hero-panggung {
+    position: relative;
+    --jarak-nama: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--jarak-nama);
+  }
+
+  .hero-nama {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(3.4rem, 11vw, 8.4rem);
+    font-weight: 700;
+    line-height: .9;
+    letter-spacing: -.045em;
+  }
+  .hero-nama .titik-nama {
+    display: inline-block;
+    color: var(--aksen);
+    animation: titik-sinar 3s ease-in-out infinite;
+  }
+  @keyframes titik-sinar {
+    0%, 70%, 100% {
+      color: var(--aksen);
+      text-shadow: none;
+      transform: scale(1);
+    }
+    80% {
+      color: #8cc8ff;
+      text-shadow: 0 0 6px #59a9ff, 0 0 18px #1e7bff, 0 0 40px #0a55e6;
+      transform: scale(1.18);
+    }
+    90% {
+      color: var(--aksen);
+      text-shadow: 0 0 12px rgb(80 170 255 / .4);
+      transform: scale(1.04);
+    }
+  }
+
+  /* potret di ruang kanan nama — latar transparan, tepi melebur ke latar */
+  .hero-foto {
+    position: absolute;
+    right: 0;
+    bottom: calc(-1 * var(--jarak-nama));
+    z-index: 0;
+    height: clamp(15rem, 30vw, 25rem);
+    width: auto;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .14));
+    /* tepi pundak melebur ke latar, tidak terlihat seperti potongan tajam */
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 68%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 68%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+    animation: naik .9s .2s both;
+    will-change: transform;
+  }
+
+  .hero-bawah {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    border-top: 1px solid var(--garis);
+    padding-top: clamp(1.5rem, 3vw, 2.2rem);
+  }
+
+  .hero-bio {
+    max-width: 50ch;
+    margin: 0;
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
+    line-height: 1.75;
+    color: var(--redup);
+  }
+
+  .hero-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.8rem;
+  }
+
+  .tombol {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--tinta);
+    color: var(--kertas);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .85rem 1.2rem;
+    border-radius: 4px;
+    transition: background-color .2s, color .2s, transform .2s;
+  }
+  .tombol:hover {
+    background: var(--aksen);
+    color: var(--aksen-teks);
+    transform: translateY(-1px);
+  }
+  .tombol span { transition: transform .2s; }
+  .tombol:hover span { transform: translateY(2px); }
+
+  .tautan {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .04em;
+    text-decoration: none;
+    color: var(--tinta);
+    border-bottom: 1px solid var(--garis);
+    padding-bottom: 3px;
+    transition: color .2s, border-color .2s;
+  }
+  .tautan:hover {
+    color: var(--aksen);
+    border-color: var(--aksen);
+  }
+  .tautan span { color: var(--aksen); }
+
+  .kartu-label {
+    margin: 0 0 .6rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: var(--redup);
+  }
+
+  .kartu-data {
+    margin: 0;
+    border-top: 1px solid var(--garis);
+  }
+  .kartu-data > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: .8rem 0;
+    border-bottom: 1px solid var(--garis);
+  }
+  .kartu-data dt {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+  .kartu-data dd {
+    margin: 0;
+    font-size: .9rem;
+    text-align: right;
+  }
+  .kartu-data .titik {
+    display: inline-block;
+    margin-right: .45rem;
+    vertical-align: middle;
+  }
+
+  .hero-kaki {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+
+  /* ---------- seksi umum ---------- */
+  .seksi {
+    position: relative;
+    border-top: 1px solid var(--garis);
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .pala {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .pala-nomor {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--aksen);
+  }
+  .pala h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .pala-label {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--redup);
+    text-align: right;
+  }
+
+  /* ---------- 01 tentang ---------- */
+  .tentang {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .tentang-besar {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.03em;
+  }
+  .tentang-besar em {
+    font-style: italic;
+    color: var(--aksen);
+  }
+
+  .tentang-kanan h3 {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--tinta);
+  }
+  .tentang-kanan p {
+    margin: 0 0 1rem;
+    font-size: .97rem;
+    color: var(--redup);
+  }
+  .tentang-kanan p strong { font-weight: 600; color: var(--tinta); }
+  .tanda-tangan {
+    margin-top: 1.6rem !important;
+    font-family: var(--mono);
+    font-size: 11px !important;
+    letter-spacing: .06em;
+    color: var(--tinta) !important;
+  }
+  /* ---------- 02 karya (gaya kartu disamakan dengan sertifikat) ---------- */
+
+  /* ---------- 03 sertifikat ---------- */
+  .sertifikat-grid,
+  .karya-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .karya-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sertifikat,
+  .karya {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: clamp(1.1rem, 2vw, 1.5rem);
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--aksen-isi), transparent 70%);
+    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  .sertifikat:hover,
+  .karya:hover {
+    border-color: var(--aksen);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px rgb(0 0 0 / .06);
+  }
+  .sertifikat-foto,
+  .karya-foto {
+    position: relative;
+    z-index: 1;
+    display: block;
+    align-self: start;
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    background: var(--aksen-isi);
+    text-decoration: none;
+  }
+  .sertifikat-foto img,
+  .karya-foto img {
+    display: block;
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    transition: transform .35s ease, filter .35s ease;
+  }
+  .sertifikat-foto:hover img,
+  .karya-foto:hover img { transform: scale(1.035); }
+  .sertifikat-cahaya,
+  .karya-cahaya,
+  .kisi-cahaya {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 3rem);
+    background: rgb(0 0 0 / .86);
+    backdrop-filter: blur(4px);
+  }
+  .sertifikat-cahaya:target,
+  .karya-cahaya:target,
+  .kisi-cahaya:target { display: grid; }
+  .sertifikat-cahaya img,
+  .karya-cahaya img,
+  .kisi-cahaya img {
+    display: block;
+    max-width: min(100%, 1100px);
+    max-height: 86vh;
+    object-fit: contain;
+    border-radius: 3px;
+    box-shadow: 0 20px 60px rgb(0 0 0 / .5);
+  }
+  .sertifikat-cahaya-tutup,
+  .karya-cahaya-tutup,
+  .kisi-cahaya-tutup {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgb(255 255 255 / .45);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .sertifikat-cahaya-tutup:hover,
+  .karya-cahaya-tutup:hover,
+  .kisi-cahaya-tutup:hover { border-color: #fff; }
+  .sertifikat-badan,
+  .karya-badan {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    gap: .55rem;
+    min-width: 0;
+  }
+  .sertifikat h3,
+  .karya h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+  }
+  .sertifikat-penerbit,
+  .karya-tek {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .03em;
+    color: var(--redup);
+  }
+  .sertifikat-kaki,
+  .karya-kaki {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-top: .3rem;
+  }
+  .sertifikat-lencana,
+  .karya-lencana {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--aksen);
+    background: var(--aksen-isi);
+    color: var(--aksen);
+    font-size: 11px;
+  }
+  .karya-lencana {
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+  }
+  .karya-lencana:hover {
+    background: var(--aksen);
+    color: var(--aksen-teks);
+  }
+  .sertifikat-kaki .riwayat-chip,
+  .karya-kaki .riwayat-chip { font-size: 8px; }
+  .sertifikat-catat {
+    margin: 1.3rem 0 0;
+    padding-left: .8rem;
+    border-left: 2px solid var(--aksen);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: .05em;
+    color: var(--redup);
+  }
+
+  /* ---------- 04 riwayat ---------- */
+  .riwayat-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .riwayat-panel,
+  .kontak-panel {
+    position: relative;
+    padding: clamp(1.25rem, 2.5vw, 1.9rem);
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--aksen-isi), transparent 70%);
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .riwayat-panel:hover,
+  .kontak-panel:hover {
+    border-color: var(--aksen);
+    box-shadow: 0 16px 38px rgb(0 0 0 / .05);
+    transform: translateY(-2px);
+  }
+  .riwayat-kepala {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .riwayat-judul {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+  .riwayat-judul::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--aksen);
+    box-shadow: 0 0 0 3px var(--aksen-isi);
+  }
+  .riwayat-chip {
+    flex: none;
+    padding: .22rem .6rem;
+    border: 1px solid var(--garis);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--redup);
+    white-space: nowrap;
+  }
+  .riwayat-sub {
+    margin: .75rem 0 1.5rem;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .02em;
+    color: var(--redup);
+  }
+  .kisi-daftar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .kisi-butir {
+    display: grid;
+    grid-template-columns: 5.75rem minmax(0, 1fr);
+    align-items: start;
+    gap: .9rem;
+    padding: 0 0 1.25rem;
+    margin: 0 0 1.25rem;
+    border-bottom: 1px solid var(--garis);
+  }
+  .kisi-butir:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .kisi-nama {
+    margin: .1rem 0 .25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    transition: color .2s;
+  }
+  .kisi-butir:hover .kisi-nama { color: var(--aksen); }
+  .kisi-catat {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .02em;
+    line-height: 1.6;
+    color: var(--redup);
+    max-width: 52ch;
+  }
+  /* bingkai foto mengikuti kolom pertama tiap butir */
+  .kisi-foto {
+    display: block;
+    width: 5.75rem;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--garis);
+    border-radius: 6px;
+    background: var(--aksen-isi);
+    transition: border-color .25s ease;
+  }
+  .kisi-foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+  }
+  .kisi-foto:hover img { transform: scale(1.06); }
+  .kisi-butir:hover .kisi-foto { border-color: var(--aksen); }
+
+  .pendidikan { align-self: start; }
+  .pendidikan-daftar {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+  .pendidikan-butir {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    align-items: center;
+    gap: .9rem;
+    padding: .65rem .7rem;
+    margin-inline: -.7rem;
+    border-radius: 8px;
+    transition: background-color .2s;
+  }
+  .pendidikan-butir + .pendidikan-butir { margin-top: .3rem; }
+  .pendidikan-butir:hover { background: var(--aksen-isi); }
+  .pendidikan-logo {
+    display: block;
+    width: 3.6rem;
+    height: auto;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / .12));
+  }
+  @media (prefers-color-scheme: dark) {
+    .pendidikan-logo {
+      filter: brightness(1.45) contrast(1.08) drop-shadow(0 0 2px rgb(255 255 255 / .18));
+    }
+  }
+  .pendidikan-nama {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 500;
+    letter-spacing: -.005em;
+    transition: color .2s;
+  }
+  .pendidikan-butir:hover .pendidikan-nama { color: var(--aksen); }
+
+  /* ---------- 05 kontak ---------- */
+  .seksi-kontak {
+    background: var(--aksen-isi);
+  }
+
+  .kontak-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas:
+      "intro saluran"
+      "form  form";
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    align-items: start;
+  }
+  .kontak-intro { grid-area: intro; }
+  .kontak-saluran {
+    grid-area: saluran;
+    display: grid;
+    gap: .8rem;
+    align-content: start;
+  }
+  .form-kontak { grid-area: form; }
+
+  .kontak-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0 0 1.1rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+  .kontak-label::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--aksen);
+    box-shadow: 0 0 0 3px var(--aksen-isi);
+  }
+
+  .saluran {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .9rem;
+    padding: .95rem 1rem;
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--aksen-isi), transparent 70%);
+    text-decoration: none;
+    color: var(--tinta);
+    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  .saluran:hover {
+    border-color: var(--aksen);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgb(0 0 0 / .06);
+  }
+  .saluran-ikon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    background: var(--aksen-isi);
+    color: var(--aksen);
+  }
+  .saluran-teks { display: grid; gap: .05rem; min-width: 0; }
+  .saluran-teks small {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+  .saluran-teks strong {
+    font-size: .98rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .saluran-panah { color: var(--aksen); font-family: var(--mono); font-size: 13px; }
+  .saluran-utama {
+    border-color: var(--aksen);
+    background: var(--aksen);
+    color: var(--aksen-teks);
+  }
+  .saluran-utama .saluran-ikon,
+  .saluran-utama .saluran-teks small,
+  .saluran-utama .saluran-panah {
+    color: inherit;
+    border-color: rgb(255 255 255 / .35);
+    background: rgb(255 255 255 / .16);
+    opacity: .95;
+  }
+  .saluran-utama:hover {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--kertas);
+  }
+  .saluran-gh .saluran-ikon { color: var(--tinta); }
+  .saluran-ig .saluran-ikon {
+    color: #e4405f;
+    border-color: rgb(228 64 95 / .3);
+    background: rgb(228 64 95 / .1);
+  }
+
+  .kontak-besar {
+    margin: 0 0 1.4rem;
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -.03em;
+  }
+  .kontak-besar em {
+    font-style: italic;
+    color: var(--aksen);
+  }
+
+  .kontak-email {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: .8rem .9rem;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    background: var(--kertas);
+    font-family: var(--mono);
+    font-size: clamp(.95rem, 2vw, 1.1rem);
+    letter-spacing: -.01em;
+    text-decoration: none;
+    transition: color .2s, border-color .2s, background-color .2s;
+    word-break: break-word;
+  }
+  .kontak-email:hover {
+    color: var(--aksen);
+    border-color: var(--aksen);
+    background: var(--aksen-isi);
+  }
+  .kontak-email span { color: var(--aksen); }
+
+  .kontak-catat {
+    margin: 0;
+    max-width: 44ch;
+    font-size: .95rem;
+    color: var(--redup);
+  }
+
+
+  /* formulir kontak — tanpa server, membuka aplikasi email */
+  .form-kontak {
+    display: grid;
+    gap: .95rem;
+  }
+  .form-judul {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+  .form-judul::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--aksen);
+    box-shadow: 0 0 0 3px var(--aksen-isi);
+  }
+  .form-baris {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-kontak > label { grid-column: 1 / -1; }
+  .form-kontak label {
+    display: grid;
+    gap: .4rem;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+  .form-kontak input,
+  .form-kontak textarea {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: .92rem;
+    color: var(--tinta);
+    background: var(--kertas);
+    border: 1px solid var(--garis);
+    border-radius: 6px;
+    padding: .72rem .85rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-kontak textarea { resize: vertical; min-height: 110px; }
+  .form-kontak input::placeholder,
+  .form-kontak textarea::placeholder { color: var(--redup); opacity: .6; }
+  .form-kontak input:focus,
+  .form-kontak textarea:focus {
+    outline: none;
+    border-color: var(--aksen);
+    box-shadow: 0 0 0 3px var(--aksen-isi);
+  }
+  .form-kontak .tombol {
+    grid-column: 1 / -1;
+    justify-self: start;
+    border: 0;
+    border-radius: 6px;
+    padding-inline: 1.4rem;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  .form-catat {
+    grid-column: 1 / -1;
+    margin: 1rem 0 0;
+    padding-left: .8rem;
+    border-left: 2px solid var(--aksen);
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.7;
+    letter-spacing: .03em;
+    color: var(--redup);
+  }
+
+  /* ---------- kaki ---------- */
+  .kaki {
+    border-top: 1px solid var(--garis);
+    padding-block: 1.5rem 2rem;
+  }
+  .kaki-isi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--redup);
+  }
+  .kaki-isi a { text-decoration: none; transition: color .2s; }
+  .kaki-isi a:hover { color: var(--aksen); }
+
+  /* ---------- animasi masuk ---------- */
+  @keyframes naik {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  .label { animation: naik .7s .05s both; }
+  .hero-nama { animation: naik .8s .12s both; }
+  .hero-bawah { animation: naik .8s .24s both; }
+  .hero-kaki { animation: naik .8s .36s both; }
+
+  /* ---------- responsif ---------- */
+  @media (max-width: 1180px) {
+    .sisi { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-isi { gap: .9rem; }
+    .nav-tautan { gap: .9rem; }
+    .nav-status { display: none; }
+    .hero-bawah,
+    .tentang,
+    .kontak-grid { grid-template-columns: 1fr; }
+    .kontak-grid { grid-template-areas: "intro" "saluran" "form"; }
+    .riwayat-grid { grid-template-columns: 1fr; }
+    .karya-grid { grid-template-columns: 1fr; }
+    .kartu-data { max-width: 520px; }
+  }
+
+  @media (max-width: 760px) {
+    .nav {
+      --nav-atas: .6rem;
+      --nav-atas-kecil: .4rem;
+      --nav-lebar: calc(100% - 1.25rem);
+      --nav-lebar-kecil: min(calc(100% - 1.25rem), 520px);
+      top: var(--nav-atas);
+      width: var(--nav-lebar);
+      margin-top: .6rem;
+      border-radius: 18px;
+    }
+    .nav-isi {
+      flex-wrap: wrap;
+      height: auto;
+      padding-inline: 1rem;
+      padding-block: .7rem 0;
+      row-gap: .45rem;
+    }
+    .nav-tautan {
+      order: 3;
+      flex-basis: 100%;
+      justify-content: space-between;
+      gap: .5rem;
+      padding-block: .55rem;
+      border-top: 1px solid var(--garis);
+    }
+    .nav-tautan a { font-size: 9px; letter-spacing: .05em; }
+    .nav-status { display: none; }
+    .merk { font-size: 12px; }
+    .pala-label { display: none; }
+    .sertifikat-grid { grid-template-columns: 1fr; }
+    html { scroll-padding-top: 122px; }
+  }
+
+  @media (max-width: 640px) {
+    .kisi-butir {
+      gap: .6rem;
+      grid-template-columns: 4.25rem minmax(0, 1fr);
+    }
+    .kisi-foto { width: 4.25rem; }
+    .form-baris { grid-template-columns: 1fr; }
+    .hero-panggung {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .hero-nama { width: 100%; }
+    .hero-foto {
+      position: static;
+      order: 2;
+      height: clamp(13rem, 52vw, 18rem);
+      margin-top: 1.5rem;
+      margin-bottom: calc(-1 * var(--jarak-nama));
+    }
+    .hero-kaki { flex-direction: column; }
+    .kaki-isi { flex-direction: column; }
+  }
+
+  @media (max-width: 600px) {
+    .sertifikat,
+    .karya { grid-template-columns: 1fr; }
+    .sertifikat-foto,
+    .karya-foto { width: 180px; }
+  }
+
+  @media (max-width: 400px) {
+    .nav-isi { gap: .75rem; padding-inline: 1rem; }
+    .nav-tautan { gap: .55rem; }
+    .nav-tautan a { font-size: 9px; letter-spacing: .04em; }
+    .merk { font-size: 11px; }
+    .kisi-butir { grid-template-columns: 3.75rem minmax(0, 1fr); }
+    .kisi-foto { width: 3.75rem; }
+  }
+
+  /* ---------- hormati preferensi gerak ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .nav { animation: none !important; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .label .ketik-teks { animation: none !important; clip-path: none !important; }
+    .label .ketik-item:not(:first-child), .label .ketik-kursor { display: none; }
+  }
+
+  /* ---------- cetak ---------- */
+  @media print {
+    .nav, .sisi, .lewati, .hero::before, .kaki-isi a { display: none; }
+    body { background: #fff; color: #000; }
+    body::before { display: none; }
+    .seksi-kontak { background: #fff; }
+    .label .ketik-teks { clip-path: none !important; animation: none !important; }
+    .label .ketik-item:not(:first-child), .label .ketik-kursor { display: none; }
+    .titik-nama { animation: none !important; text-shadow: none !important; }
+    .karya a:hover, .kisi-butir:hover .kisi-nama { color: inherit; }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<input class="bahasa-kontol" type="radio" name="bahasa" id="bahasa-id" checked>
+<input class="bahasa-kontol" type="radio" name="bahasa" id="bahasa-en">
+<input class="bahasa-kontol" type="radio" name="bahasa" id="bahasa-ar">
+<input class="bahasa-kontol" type="radio" name="bahasa" id="bahasa-ja">
+<input class="bahasa-kontol" type="radio" name="bahasa" id="bahasa-ru">
+<input class="bahasa-kontol" type="radio" name="bahasa" id="bahasa-zh">
+
+<a class="lewati" href="#utama"><span class="ter-id">Lompat ke konten</span><span class="ter-en">Skip to content</span><span class="ter-ar" lang="ar" dir="rtl">تخطَّ إلى المحتوى</span><span class="ter-ja" lang="ja">コンテンツへスキップ</span><span class="ter-ru" lang="ru">Перейти к содержимому</span><span class="ter-zh" lang="zh">跳转到内容</span></a>
+
+<header class="nav">
+  <div class="nav-isi">
+    <a class="merk" href="#atas" aria-label="Faiz Aryasatya — kembali ke atas">faizst<span>.</span>my.id</a>
+    <nav class="nav-tautan" aria-label="Navigasi utama">
+      <a href="#tentang"><span class="ter-id">Tentang</span><span class="ter-en">About</span><span class="ter-ar" lang="ar" dir="rtl">نبذة</span><span class="ter-ja" lang="ja">概要</span><span class="ter-ru" lang="ru">О себе</span><span class="ter-zh" lang="zh">关于</span></a>
+      <a href="#projek"><span class="ter-id">Projek</span><span class="ter-en">Projects</span><span class="ter-ar" lang="ar" dir="rtl">المشاريع</span><span class="ter-ja" lang="ja">プロジェクト</span><span class="ter-ru" lang="ru">Проекты</span><span class="ter-zh" lang="zh">项目</span></a>
+      <a href="#sertifikat"><span class="ter-id">Sertifikat</span><span class="ter-en">Certificates</span><span class="ter-ar" lang="ar" dir="rtl">الشهادات</span><span class="ter-ja" lang="ja">資格</span><span class="ter-ru" lang="ru">Сертификаты</span><span class="ter-zh" lang="zh">证书</span></a>
+      <a href="#riwayat"><span class="ter-id">Riwayat</span><span class="ter-en">Experience</span><span class="ter-ar" lang="ar" dir="rtl">الخبرات</span><span class="ter-ja" lang="ja">経歴</span><span class="ter-ru" lang="ru">Опыт</span><span class="ter-zh" lang="zh">经历</span></a>
+      <a href="#kontak"><span class="ter-id">Kontak</span><span class="ter-en">Contact</span><span class="ter-ar" lang="ar" dir="rtl">تواصل</span><span class="ter-ja" lang="ja">連絡先</span><span class="ter-ru" lang="ru">Контакты</span><span class="ter-zh" lang="zh">联系</span></a>
+    </nav>
+    <nav class="bahasa" aria-label="Ganti bahasa / Change language / 言語切替 / Смена языка / 切换语言 / تغيير اللغة">
+      <label class="bahasa-tombol ke-id" for="bahasa-en" title="ID → EN">ID</label>
+      <label class="bahasa-tombol ke-en" for="bahasa-ar" title="EN → AR">EN</label>
+      <label class="bahasa-tombol ke-ar" for="bahasa-ja" title="AR → JA">ع</label>
+      <label class="bahasa-tombol ke-ja" for="bahasa-ru" title="JA → RU">JA</label>
+      <label class="bahasa-tombol ke-ru" for="bahasa-zh" title="RU → ZH">RU</label>
+      <label class="bahasa-tombol ke-zh" for="bahasa-id" title="ZH → ID">ZH</label>
+    </nav>
+    <p class="nav-status"><span class="titik" aria-hidden="true"></span><span class="ter-id">Tersedia</span><span class="ter-en">Available</span><span class="ter-ar" lang="ar" dir="rtl">متاح</span><span class="ter-ja" lang="ja">対応可能</span><span class="ter-ru" lang="ru">Доступен</span><span class="ter-zh" lang="zh">可接洽</span></p>
+  </div>
+</header>
+
+<p class="sisi" aria-hidden="true"><span class="sisi-nama">Muhammad Faiz Aryasatya</span><span class="sisi-meta">2026 · Jawa Barat, Indonesia</span></p>
+
+<main id="utama">
+
+  <!-- ============ SAMPUL ============ -->
+  <section class="hero" id="atas">
+    <div class="wadah">
+      <p class="label"><span class="ter-id"><span class="ketik"><span class="ketik-pengantar">// </span><span class="ketik-putaran" aria-hidden="true"><span class="ketik-item" style="--n:17"><span class="ketik-teks">Software Engginer</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:14"><span class="ketik-teks">Bisnis Digital</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:10"><span class="ketik-teks">Web Server</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:17"><span class="ketik-teks">Hardware Solution</span><span class="ketik-kursor"></span></span></span><span class="ketik-sr">Software Engginer, Bisnis Digital, Web Server, Hardware Solution</span></span></span><span class="ter-en"><span class="ketik"><span class="ketik-pengantar">// </span><span class="ketik-putaran" aria-hidden="true"><span class="ketik-item" style="--n:17"><span class="ketik-teks">Software Engginer</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:16"><span class="ketik-teks">Digital Business</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:10"><span class="ketik-teks">Web Server</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:17"><span class="ketik-teks">Hardware Solution</span><span class="ketik-kursor"></span></span></span><span class="ketik-sr">Software Engginer, Digital Business, Web Server, Hardware Solution</span></span></span><span class="ter-ar" lang="ar" dir="rtl"><span class="ketik ketik-rtl"><span class="ketik-pengantar">// </span><span class="ketik-putaran" aria-hidden="true"><span class="ketik-item" style="--n:14"><span class="ketik-teks">مهندس برمجيات</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:12"><span class="ketik-teks">أعمال رقمية</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:9"><span class="ketik-teks">خادم ويب</span><span class="ketik-kursor"></span></span><span class="ketik-item" style="--n:12"><span class="ketik-teks">حلول الأجهزة</span><span class="ketik-kursor"></span></span></span><span class="ketik-sr">مهندس برمجيات، أعمال رقمية، خادم ويب، حلول الأجهزة</span></span></span><span class="ter-ja" lang="ja"><span class='ketik'><span class='ketik-pengantar'>// </span><span class='ketik-putaran' aria-hidden='true'><span class='ketik-item' style='--n:10'><span class='ketik-teks'>ソフトウェアエンジニア</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:8'><span class='ketik-teks'>デジタルビジネス</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:6'><span class='ketik-teks'>Webサーバー</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:9'><span class='ketik-teks'>ハードウェアソリューション</span><span class='ketik-kursor'></span></span></span><span class='ketik-sr'>ソフトウェアエンジニア、デジタルビジネス、Webサーバー、ハードウェアソリューション</span></span></span><span class="ter-ru" lang="ru"><span class='ketik'><span class='ketik-pengantar'>// </span><span class='ketik-putaran' aria-hidden='true'><span class='ketik-item' style='--n:12'><span class='ketik-teks'>Программист</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:16'><span class='ketik-teks'>Цифровой бизнес</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:11'><span class='ketik-teks'>Веб-сервер</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:23'><span class='ketik-teks'>Решения для оборудования</span><span class='ketik-kursor'></span></span></span><span class='ketik-sr'>Программист, цифровой бизнес, веб-сервер, решения для оборудования</span></span></span><span class="ter-zh" lang="zh"><span class='ketik'><span class='ketik-pengantar'>// </span><span class='ketik-putaran' aria-hidden='true'><span class='ketik-item' style='--n:6'><span class='ketik-teks'>软件工程师</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:4'><span class='ketik-teks'>数字商务</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:5'><span class='ketik-teks'>Web服务器</span><span class='ketik-kursor'></span></span><span class='ketik-item' style='--n:6'><span class='ketik-teks'>硬件解决方案</span><span class='ketik-kursor'></span></span></span><span class='ketik-sr'>软件工程师、数字商务、Web服务器、硬件解决方案</span></span></span></p>
+      <div class="hero-panggung">
+        <h1 class="hero-nama">Faiz<br>Aryasatya<span class="titik-nama">.</span></h1>
+        <img class="hero-foto" src="images/fotopor-tan.webp" alt="Potret Faiz Aryasatya" width="800" height="994" fetchpriority="high" decoding="async">
+      </div>
+
+      <div class="hero-bawah">
+        <div>
+          <p class="hero-bio"><span class="ter-id">Siswa SMK Al-Hadiid Cileungsi yang memiliki ketertarikan tinggi pada teknologi digital. Memiliki rasa ingin tahu yang besar serta pengalaman dasar dalam bidang hardware Android, iOS, dan laptop. Terus belajar dan mengembangkan keterampilan di dunia teknologi.</span><span class="ter-en">A student at SMK Al-Hadiid Cileungsi with a strong interest in digital technology. Curious by nature, with foundational hands-on experience in Android, iOS, and laptop hardware. Continuously learning and developing skills in the world of technology.</span><span class="ter-ar" lang="ar" dir="rtl">طالب في مدرسة Al-Hadiid المهنية بمدينة Cileungsi، لديه اهتمام كبير بالتكنولوجيا الرقمية. يتمتع بروح فضول كبيرة وخبرة أساسية في مجال أجهزة أندرويد وآي أو إس والحواسيب المحمولة. يواصل التعلّم وتطوير مهاراته في عالم التقنية.</span><span class="ter-ja" lang="ja">CileungsiのAl-Hadiid高校に通う学生で、デジタル技術に強い興味を持っています。Android、iOS、ノートPCのハードウェアに関する基礎経験があり、好奇心を持って技術の世界でスキルを磨き続けています。</span><span class="ter-ru" lang="ru">Студент училища Al-Hadiid в Чилегунси с большим интересом к цифровым технологиям. Обладает базовым опытом в области оборудования Android, iOS и ноутбуков. Постоянно учится и развивает навыки в мире технологий.</span><span class="ter-zh" lang="zh">就读于西爪哇Cileungsi的Al-Hadiid职业高中，对数字技术有浓厚兴趣。具备Android、iOS和笔记本硬件方面的基础经验，持续学习并在科技领域提升技能。</span></p>
+          <div class="hero-aksi">
+            <a class="tombol" href="#projek"><span class="ter-id">Lihat projek</span><span class="ter-en">View projects</span><span class="ter-ar" lang="ar" dir="rtl">عرض المشاريع</span><span class="ter-ja" lang="ja">プロジェクトを見る</span><span class="ter-ru" lang="ru">Смотреть проекты</span><span class="ter-zh" lang="zh">查看项目</span> <span aria-hidden="true">↓</span></a>
+            <a class="tautan" href="mailto:faizarya.stt@gmail.com">faizarya.stt@gmail.com <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div>
+          <p class="kartu-label"><span class="ter-id">Saat ini</span><span class="ter-en">Currently</span><span class="ter-ar" lang="ar" dir="rtl">حالياً</span><span class="ter-ja" lang="ja">現在</span><span class="ter-ru" lang="ru">Сейчас</span><span class="ter-zh" lang="zh">当前</span></p>
+          <dl class="kartu-data">
+            <div>
+              <dt><span class="ter-id">Status</span><span class="ter-en">Status</span><span class="ter-ar" lang="ar" dir="rtl">الحالة</span><span class="ter-ja" lang="ja">ステータス</span><span class="ter-ru" lang="ru">Статус</span><span class="ter-zh" lang="zh">状态</span></dt>
+              <dd><span class="titik" aria-hidden="true"></span><span class="ter-id">Terbuka untuk proyek</span><span class="ter-en">Open to projects</span><span class="ter-ar" lang="ar" dir="rtl">متاح للمشاريع</span><span class="ter-ja" lang="ja">プロジェクトを受け付け中</span><span class="ter-ru" lang="ru">Открыт к проектам</span><span class="ter-zh" lang="zh">开放承接项目</span></dd>
+            </div>
+            <div>
+              <dt><span class="ter-id">Lokasi</span><span class="ter-en">Location</span><span class="ter-ar" lang="ar" dir="rtl">الموقع</span><span class="ter-ja" lang="ja">所在地</span><span class="ter-ru" lang="ru">Местоположение</span><span class="ter-zh" lang="zh">所在地</span></dt>
+              <dd><span class="ter-id">Jawa Barat, Indonesia</span><span class="ter-en">West Java, Indonesia</span><span class="ter-ar" lang="ar" dir="rtl">جاوة الغربية، إندونيسيا</span><span class="ter-ja" lang="ja">インドネシア、西ジャワ</span><span class="ter-ru" lang="ru">Западная Ява, Индонезия</span><span class="ter-zh" lang="zh">印度尼西亚西爪哇</span></dd>
+            </div>
+            <div>
+              <dt><span class="ter-id">Fokus</span><span class="ter-en">Focus</span><span class="ter-ar" lang="ar" dir="rtl">التركيز</span><span class="ter-ja" lang="ja">フォーカス</span><span class="ter-ru" lang="ru">Фокус</span><span class="ter-zh" lang="zh">专注领域</span></dt>
+              <dd><span class="ter-id">Frontend · Design system</span><span class="ter-en">Frontend · Design system</span><span class="ter-ar" lang="ar" dir="rtl">الواجهات الأمامية · نظام التصميم</span><span class="ter-ja" lang="ja">フロントエンド · デザインシステム</span><span class="ter-ru" lang="ru">Фронтенд · Дизайн-система</span><span class="ter-zh" lang="zh">前端 · 设计系统</span></dd>
+            </div>
+            <div>
+              <dt><span class="ter-id">Pengalaman</span><span class="ter-en">Experience</span><span class="ter-ar" lang="ar" dir="rtl">الخبرة</span><span class="ter-ja" lang="ja">経験</span><span class="ter-ru" lang="ru">Опыт</span><span class="ter-zh" lang="zh">经验</span></dt>
+              <dd><span class="ter-id">3+ tahun</span><span class="ter-en">3+ years</span><span class="ter-ar" lang="ar" dir="rtl">أكثر من ٣ سنوات</span><span class="ter-ja" lang="ja">3年以上</span><span class="ter-ru" lang="ru">Более 3 лет</span><span class="ter-zh" lang="zh">3年以上</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hero-kaki">
+        <span><span class="ter-id">6.209°LS / 106.846°BT</span><span class="ter-en">6.209°S / 106.846°E</span><span class="ter-ar" lang="ar" dir="rtl">٦٫٢٠٩°ج / ١٠٦٫٨٤٦°ش</span><span class="ter-ja" lang="ja">南緯6.209° / 東経106.846°</span><span class="ter-ru" lang="ru">6.209° ю.ш. / 106.846° в.д.</span><span class="ter-zh" lang="zh">南纬6.209° / 东经106.846°</span></span>
+        <span><span class="ter-id">Diperbarui November 2026</span><span class="ter-en">Updated November 2026</span><span class="ter-ar" lang="ar" dir="rtl">آخر تحديث نوفمبر ٢٠٢٦</span><span class="ter-ja" lang="ja">2026年11月更新</span><span class="ter-ru" lang="ru">Обновлено в ноябре 2026</span><span class="ter-zh" lang="zh">更新于2026年11月</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 TENTANG ============ -->
+  <section class="seksi" id="tentang">
+    <div class="wadah">
+      <header class="pala">
+        <span class="pala-nomor">01</span>
+        <h2><span class="ter-id">Tentang</span><span class="ter-en">About</span><span class="ter-ar" lang="ar" dir="rtl">نبذة</span><span class="ter-ja" lang="ja">概要</span><span class="ter-ru" lang="ru">О себе</span><span class="ter-zh" lang="zh">关于</span></h2>
+        <span class="pala-label"><span class="ter-id">Profil singkat</span><span class="ter-en">Short profile</span><span class="ter-ar" lang="ar" dir="rtl">نبذة مختصرة</span><span class="ter-ja" lang="ja">短い自己紹介</span><span class="ter-ru" lang="ru">Краткий профиль</span><span class="ter-zh" lang="zh">简介</span></span>
+      </header>
+
+      <div class="tentang">
+        <p class="tentang-besar"><span class="ter-id">Halo, saya Muhammad Faiz Aryasatya</span><span class="ter-en">Hello, I am Muhammad Faiz Aryasatya</span><span class="ter-ar" lang="ar" dir="rtl">مرحباً، أنا محمد فائز أرياساتيا</span><span class="ter-ja" lang="ja">こんにちは、ムハンマド・ファイズ・アリヤサティアです</span><span class="ter-ru" lang="ru">Здравствуйте, я Мухаммад Файз Арьясатья</span><span class="ter-zh" lang="zh">你好，我是穆罕默德·法伊兹·阿里亚萨蒂亚</span></p>
+        <div class="tentang-kanan">
+          <h3><span class="ter-id">Tentang Saya</span><span class="ter-en">About Me</span><span class="ter-ar" lang="ar" dir="rtl">نبذة عني</span><span class="ter-ja" lang="ja">自己紹介</span><span class="ter-ru" lang="ru">Обо мне</span><span class="ter-zh" lang="zh">关于我</span></h3>
+          <p><span class="ter-id">Halo! Saya <strong>Muhammad Faiz Aryasatya</strong>, seorang Junior Software Engineer yang memiliki ketertarikan besar di bidang teknologi dan pengembangan perangkat lunak. Saya memiliki keterampilan dasar dalam pengembangan website (Web Development), pengelolaan sistem operasi Linux khususnya Debian, serta dasar-dasar keamanan jaringan.</span><span class="ter-en">Hello! I am <strong>Muhammad Faiz Aryasatya</strong>, a Junior Software Engineer with a strong interest in technology and software development. I have foundational skills in web development, managing Linux operating systems — especially Debian — and basic network security.</span><span class="ter-ar" lang="ar" dir="rtl">مرحباً! أنا <strong>محمد فائز أرياساتيا</strong>، مهندس برمجيات مبتدئ لديه اهتمام كبير بالتقنية وتطوير البرمجيات. أمتلك مهارات أساسية في تطوير الويب، وإدارة أنظمة لينكس وخاصة دبيان، إضافة إلى أساسيات أمن الشبكات.</span><span class="ter-ja" lang="ja">こんにちは！私は<strong>ムハンマド・ファイズ・アリヤサティア</strong>です。技術とソフトウェア開発に強い関心を持つジュニアソフトウェアエンジニアです。Web開発、Linux（特にDebian）の運用、ネットワークセキュリティの基礎を学んでいます。</span><span class="ter-ru" lang="ru">Здравствуйте! Я <strong>Мухаммад Файз Арьясатья</strong>, начинающий программист с большим интересом к технологиям и разработке ПО. У меня есть базовые навыки веб-разработки, администрирования Linux (особенно Debian) и основ сетевой безопасности.</span><span class="ter-zh" lang="zh">你好！我是<strong>穆罕默德·法伊兹·阿里亚萨蒂亚</strong>，一名对技术和软件开发充满热情的初级软件工程师。我具备网页开发、Linux（尤其是Debian）系统管理以及网络安全的基础知识。</span></p>
+          <p class="tanda-tangan"><span class="ter-id">— Faiz, Jawa Barat</span><span class="ter-en">— Faiz, West Java</span><span class="ter-ar" lang="ar" dir="rtl">— فائز، جاوة الغربية</span><span class="ter-ja" lang="ja">— ファイズ、西ジャワ</span><span class="ter-ru" lang="ru">— Файз, Западная Ява</span><span class="ter-zh" lang="zh">— 法伊兹，西爪哇</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 PROJEK ============ -->
+  <section class="seksi" id="projek">
+    <div class="wadah">
+      <header class="pala">
+        <span class="pala-nomor">02</span>
+        <h2><span class="ter-id">Projek</span><span class="ter-en">Projects</span><span class="ter-ar" lang="ar" dir="rtl">المشاريع</span><span class="ter-ja" lang="ja">プロジェクト</span><span class="ter-ru" lang="ru">Проекты</span><span class="ter-zh" lang="zh">项目</span></h2>
+        <span class="pala-label"><span class="ter-id">Proyek terpilih</span><span class="ter-en">Selected projects</span><span class="ter-ar" lang="ar" dir="rtl">مشاريع مختارة</span><span class="ter-ja" lang="ja">主なプロジェクト</span><span class="ter-ru" lang="ru">Избранные проекты</span><span class="ter-zh" lang="zh">精选项目</span></span>
+      </header>
+
+      <ol class="karya-grid">
+        <li class="karya">
+          <a class="karya-foto" href="#projek-foto-1" aria-label="Perbesar foto proyek Bimbel Alkhawarizmi">
+            <img src="images/alko.png" alt="Tampilan proyek Bimbel Alkhawarizmi" width="1342" height="633" loading="lazy">
+          </a>
+          <div class="karya-badan">
+            <div class="riwayat-kepala">
+              <span class="riwayat-judul"><span class="ter-id">bimbelalko.my.id</span><span class="ter-en">bimbelalko.my.id</span><span class="ter-ar" lang="ar" dir="rtl">bimbelalko.my.id</span><span class="ter-ja" lang="ja">bimbelalko.my.id</span><span class="ter-ru" lang="ru">bimbelalko.my.id</span><span class="ter-zh" lang="zh">bimbelalko.my.id</span></span>
+            </div>
+            <h3>Bimbel Alkhawarizmi</h3>
+            <p class="karya-tek"><span class="ter-id">Company Profile · React · Node</span><span class="ter-en">Company Profile · React · Node</span><span class="ter-ar" lang="ar" dir="rtl">نبذة عن الشركة · React · Node</span><span class="ter-ja" lang="ja">会社概要 · React · Node</span><span class="ter-ru" lang="ru">Профиль компании · React · Node</span><span class="ter-zh" lang="zh">公司简介 · React · Node</span></p>
+            <div class="karya-kaki">
+              <a class="karya-lencana" href="https://www.bimbelalko.my.id" target="_blank" rel="noopener" aria-label="Buka www.bimbelalko.my.id">↗</a>
+              <span class="riwayat-chip"><span class="ter-id">Lihat foto</span><span class="ter-en">View photo</span><span class="ter-ar" lang="ar" dir="rtl">عرض الصورة</span><span class="ter-ja" lang="ja">写真を見る</span><span class="ter-ru" lang="ru">Смотреть фото</span><span class="ter-zh" lang="zh">查看照片</span></span>
+            </div>
+          </div>
+        </li>
+        <li class="karya">
+          <a class="karya-foto" href="#projek-foto-2" aria-label="Perbesar foto proyek Portofolio Muh.Faiz Aryasatya">
+            <img src="images/faiz.png" alt="Tampilan proyek Portofolio Muh.Faiz Aryasatya" width="1331" height="627" loading="lazy">
+          </a>
+          <div class="karya-badan">
+            <div class="riwayat-kepala">
+              <span class="riwayat-judul"><span class="ter-id">faizst.my.id</span><span class="ter-en">faizst.my.id</span><span class="ter-ar" lang="ar" dir="rtl">faizst.my.id</span><span class="ter-ja" lang="ja">faizst.my.id</span><span class="ter-ru" lang="ru">faizst.my.id</span><span class="ter-zh" lang="zh">faizst.my.id</span></span>
+            </div>
+            <h3>Portofolio Muh.Faiz Aryasatya</h3>
+            <p class="karya-tek"><span class="ter-id">Portofolio · HTML</span><span class="ter-en">Portfolio · HTML</span><span class="ter-ar" lang="ar" dir="rtl">بورتفوليو · HTML</span><span class="ter-ja" lang="ja">ポートフォリオ · HTML</span><span class="ter-ru" lang="ru">Портфолио · HTML</span><span class="ter-zh" lang="zh">作品集 · HTML</span></p>
+            <div class="karya-kaki">
+              <a class="karya-lencana" href="https://www.faizst.my.id" target="_blank" rel="noopener" aria-label="Buka www.faizst.my.id">↗</a>
+              <span class="riwayat-chip"><span class="ter-id">Lihat foto</span><span class="ter-en">View photo</span><span class="ter-ar" lang="ar" dir="rtl">عرض الصورة</span><span class="ter-ja" lang="ja">写真を見る</span><span class="ter-ru" lang="ru">Смотреть фото</span><span class="ter-zh" lang="zh">查看照片</span></span>
+            </div>
+          </div>
+        </li>
+        <li class="karya">
+          <a class="karya-foto" href="#projek-foto-3" aria-label="Perbesar foto proyek Merakit PC">
+            <img src="images/pc.jpg" alt="Tampilan proyek Merakit PC" width="515" height="388" loading="lazy">
+          </a>
+          <div class="karya-badan">
+            <div class="riwayat-kepala">
+              <span class="riwayat-judul"><span class="ter-id">Hardware</span><span class="ter-en">Hardware</span><span class="ter-ar" lang="ar" dir="rtl">Hardware</span><span class="ter-ja" lang="ja">ハードウェア</span><span class="ter-ru" lang="ru">Оборудование</span><span class="ter-zh" lang="zh">硬件</span></span>
+            </div>
+            <h3>Merakit PC</h3>
+            <p class="karya-tek"><span class="ter-id">Merakit komputer · Instalasi sistem · Troubleshooting hardware</span><span class="ter-en">PC assembly · System installation · Hardware troubleshooting</span><span class="ter-ar" lang="ar" dir="rtl">تجميع الحاسوب · تثبيت النظام · استكشاف أخطاء الأجهزة</span><span class="ter-ja" lang="ja">パソコンの組み立て · OSインストール · ハードウェアのトラブルシューティング</span><span class="ter-ru" lang="ru">Сборка ПК · Установка ОС · Диагностика оборудования</span><span class="ter-zh" lang="zh">组装电脑 · 系统安装 · 硬件故障排查</span></p>
+            <div class="karya-kaki">
+              <span class="riwayat-chip"><span class="ter-id">Lihat foto</span><span class="ter-en">View photo</span><span class="ter-ar" lang="ar" dir="rtl">عرض الصورة</span><span class="ter-ja" lang="ja">写真を見る</span><span class="ter-ru" lang="ru">Смотреть фото</span><span class="ter-zh" lang="zh">查看照片</span></span>
+            </div>
+          </div>
+        </li>
+        <li class="karya">
+          <a class="karya-foto" href="#projek-foto-4" aria-label="Perbesar foto proyek Debian Linux">
+            <img src="images/deb.png" alt="Tampilan proyek Debian Linux" width="1146" height="697" loading="lazy">
+          </a>
+          <div class="karya-badan">
+            <div class="riwayat-kepala">
+              <span class="riwayat-judul"><span class="ter-id">Software</span><span class="ter-en">Software</span><span class="ter-ar" lang="ar" dir="rtl">Software</span><span class="ter-ja" lang="ja">ソフトウェア</span><span class="ter-ru" lang="ru">Программное обеспечение</span><span class="ter-zh" lang="zh">软件</span></span>
+            </div>
+            <h3>Debian Linux</h3>
+            <p class="karya-tek"><span class="ter-id">Web Server (Nginx) · Virtual Machine Debian · DNS Server</span><span class="ter-en">Web Server (Nginx) · Debian Virtual Machine · DNS Server</span><span class="ter-ar" lang="ar" dir="rtl">خادم ويب (Nginx) · آلة افتراضية دبيان · خادم DNS</span><span class="ter-ja" lang="ja">Webサーバー（Nginx）· Debian仮想マシン · DNSサーバー</span><span class="ter-ru" lang="ru">Веб-сервер (Nginx) · Виртуальная машина Debian · DNS-сервер</span><span class="ter-zh" lang="zh">Web服务器（Nginx）· Debian虚拟机 · DNS服务器</span></p>
+            <div class="karya-kaki">
+              <span class="riwayat-chip"><span class="ter-id">Lihat foto</span><span class="ter-en">View photo</span><span class="ter-ar" lang="ar" dir="rtl">عرض الصورة</span><span class="ter-ja" lang="ja">写真を見る</span><span class="ter-ru" lang="ru">Смотреть фото</span><span class="ter-zh" lang="zh">查看照片</span></span>
+            </div>
+          </div>
+        </li>
+        <li class="karya">
+          <a class="karya-foto" href="#projek-foto-5" aria-label="Perbesar foto proyek Web Server &amp; Domain Config">
+            <img src="images/web.jpg" alt="Tampilan proyek Web Server &amp; Domain Config" width="598" height="321" loading="lazy">
+          </a>
+          <div class="karya-badan">
+            <div class="riwayat-kepala">
+              <span class="riwayat-judul"><span class="ter-id">Software Engginer</span><span class="ter-en">Software Engginer</span><span class="ter-ar" lang="ar" dir="rtl">Software Engginer</span><span class="ter-ja" lang="ja">ソフトウェアエンジニア</span><span class="ter-ru" lang="ru">Программист</span><span class="ter-zh" lang="zh">软件工程师</span></span>
+            </div>
+            <h3>Web Server &amp; Domain Config</h3>
+            <p class="karya-tek"><span class="ter-id">Membangun web server · Hosting</span><span class="ter-en">Building a web server · Hosting</span><span class="ter-ar" lang="ar" dir="rtl">إنشاء خادم ويب · الاستضافة</span><span class="ter-ja" lang="ja">Webサーバーの構築 · ホスティング</span><span class="ter-ru" lang="ru">Создание веб-сервера · Хостинг</span><span class="ter-zh" lang="zh">搭建Web服务器 · 托管</span></p>
+            <div class="karya-kaki">
+              <span class="riwayat-chip"><span class="ter-id">Lihat foto</span><span class="ter-en">View photo</span><span class="ter-ar" lang="ar" dir="rtl">عرض الصورة</span><span class="ter-ja" lang="ja">写真を見る</span><span class="ter-ru" lang="ru">Смотреть фото</span><span class="ter-zh" lang="zh">查看照片</span></span>
+            </div>
+          </div>
+        </li>
+        <li class="karya">
+          <a class="karya-foto" href="#projek-foto-6" aria-label="Perbesar foto proyek Konfigurasi Router">
+            <img src="images/mikro.jpg" alt="Tampilan proyek Konfigurasi Router" width="498" height="401" loading="lazy">
+          </a>
+          <div class="karya-badan">
+            <div class="riwayat-kepala">
+              <span class="riwayat-judul"><span class="ter-id">Router</span><span class="ter-en">Router</span><span class="ter-ar" lang="ar" dir="rtl">Router</span><span class="ter-ja" lang="ja">ルーター</span><span class="ter-ru" lang="ru">Роутер</span><span class="ter-zh" lang="zh">路由器</span></span>
+            </div>
+            <h3>Konfigurasi Router</h3>
+            <p class="karya-tek"><span class="ter-id">DHCP Server · NAT · Bandwith</span><span class="ter-en">DHCP Server · NAT · Bandwidth</span><span class="ter-ar" lang="ar" dir="rtl">خادم DHCP · NAT · عرض النطاق</span><span class="ter-ja" lang="ja">DHCPサーバー · NAT · 帯域幅</span><span class="ter-ru" lang="ru">DHCP-сервер · NAT · Полоса пропускания</span><span class="ter-zh" lang="zh">DHCP服务器 · NAT · 带宽</span></p>
+            <div class="karya-kaki">
+              <span class="riwayat-chip"><span class="ter-id">Lihat foto</span><span class="ter-en">View photo</span><span class="ter-ar" lang="ar" dir="rtl">عرض الصورة</span><span class="ter-ja" lang="ja">写真を見る</span><span class="ter-ru" lang="ru">Смотреть фото</span><span class="ter-zh" lang="zh">查看照片</span></span>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="karya-cahaya" id="projek-foto-1" role="dialog" aria-label="Foto proyek">
+        <a class="karya-cahaya-tutup" href="#projek" aria-label="Tutup foto">×</a>
+        <img src="images/alko.png" alt="Tampilan proyek Bimbel Alkhawarizmi">
+      </div>
+      <div class="karya-cahaya" id="projek-foto-2" role="dialog" aria-label="Foto proyek">
+        <a class="karya-cahaya-tutup" href="#projek" aria-label="Tutup foto">×</a>
+        <img src="images/faiz.png" alt="Tampilan proyek Portofolio Muh.Faiz Aryasatya">
+      </div>
+      <div class="karya-cahaya" id="projek-foto-3" role="dialog" aria-label="Foto proyek">
+        <a class="karya-cahaya-tutup" href="#projek" aria-label="Tutup foto">×</a>
+        <img src="images/pc.jpg" alt="Tampilan proyek Merakit PC">
+      </div>
+      <div class="karya-cahaya" id="projek-foto-4" role="dialog" aria-label="Foto proyek">
+        <a class="karya-cahaya-tutup" href="#projek" aria-label="Tutup foto">×</a>
+        <img src="images/deb.png" alt="Tampilan proyek Debian Linux">
+      </div>
+      <div class="karya-cahaya" id="projek-foto-5" role="dialog" aria-label="Foto proyek">
+        <a class="karya-cahaya-tutup" href="#projek" aria-label="Tutup foto">×</a>
+        <img src="images/web.jpg" alt="Tampilan proyek Web Server &amp; Domain Config">
+      </div>
+      <div class="karya-cahaya" id="projek-foto-6" role="dialog" aria-label="Foto proyek">
+        <a class="karya-cahaya-tutup" href="#projek" aria-label="Tutup foto">×</a>
+        <img src="images/mikro.jpg" alt="Tampilan proyek Konfigurasi Router">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 SERTIFIKAT ============ -->
+  <section class="seksi" id="sertifikat">
+    <div class="wadah">
+      <header class="pala">
+        <span class="pala-nomor">03</span>
+        <h2><span class="ter-id">Sertifikat</span><span class="ter-en">Certificates</span><span class="ter-ar" lang="ar" dir="rtl">الشهادات</span><span class="ter-ja" lang="ja">資格</span><span class="ter-ru" lang="ru">Сертификаты</span><span class="ter-zh" lang="zh">证书</span></h2>
+        <span class="pala-label"><span class="ter-id">Kredensial &amp; pelatihan</span><span class="ter-en">Credentials &amp; training</span><span class="ter-ar" lang="ar" dir="rtl">الشهادات والتدريب</span><span class="ter-ja" lang="ja">認定証と研修</span><span class="ter-ru" lang="ru">Сертификаты и обучение</span><span class="ter-zh" lang="zh">证书与培训</span></span>
+      </header>
+
+      <div class="sertifikat-grid">
+        <article class="sertifikat">
+          <a class="sertifikat-foto" href="#sertifikat-foto-1" aria-label="Perbesar foto sertifikat Gemini Certified Student">
+            <img src="images/sertif.jpeg" alt="Foto sertifikat Gemini Certified Student" width="470" height="611" loading="lazy">
+          </a>
+          <div class="sertifikat-badan">
+            <div class="riwayat-kepala">
+              <span class="riwayat-judul"><span class="ter-id">// Sertifikasi</span><span class="ter-en">// Certification</span><span class="ter-ar" lang="ar" dir="rtl">// شهادة</span><span class="ter-ja" lang="ja">// 認定</span><span class="ter-ru" lang="ru">// Сертификация</span><span class="ter-zh" lang="zh">// 认证</span></span>
+              <span class="riwayat-chip">2025</span>
+            </div>
+            <h3>Gemini Certified Student</h3>
+            <div class="sertifikat-kaki">
+              <span class="sertifikat-lencana" aria-hidden="true">✓</span>
+              <span class="riwayat-chip"><span class="ter-id">Terverifikasi</span><span class="ter-en">Verified</span><span class="ter-ar" lang="ar" dir="rtl">موثّق</span><span class="ter-ja" lang="ja">認証済み</span><span class="ter-ru" lang="ru">Верифицирован</span><span class="ter-zh" lang="zh">已验证</span></span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="sertifikat-cahaya" id="sertifikat-foto-1" role="dialog" aria-label="Foto sertifikat">
+        <a class="sertifikat-cahaya-tutup" href="#sertifikat" aria-label="Tutup foto">×</a>
+        <img src="images/sertif.jpeg" alt="Foto sertifikat Gemini Certified Student">
+      </div>
+
+      <p class="sertifikat-catat"><span class="ter-id">Klik foto untuk melihat versi besar. Kredensial asli dapat diperiksa atas permintaan — silakan hubungi lewat bagian kontak.</span><span class="ter-en">Click the photo to view a larger version. Original credentials can be checked upon request — please get in touch via the contact section.</span><span class="ter-ar" lang="ar" dir="rtl">انقر على الصورة لعرض نسخة أكبر. يمكن التحقق من الشهادات الأصلية عند الطلب — يرجى التواصل عبر قسم الاتصال.</span><span class="ter-ja" lang="ja">写真をクリックすると拡大表示されます。原本の認定証はご請求に応じて確認いただけます。お問い合わせ欄よりご連絡ください。</span><span class="ter-ru" lang="ru">Нажмите на фото, чтобы открыть его в полном размере. Оригинальные сертификаты можно проверить по запросу — свяжитесь со мной через раздел контактов.</span><span class="ter-zh" lang="zh">点击照片可查看大图。可应要求核验证书原件——请通过联系栏目与我联系。</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 04 RIWAYAT ============ -->
+  <section class="seksi" id="riwayat">
+    <div class="wadah">
+      <header class="pala">
+        <span class="pala-nomor">04</span>
+        <h2><span class="ter-id">Riwayat</span><span class="ter-en">Experience</span><span class="ter-ar" lang="ar" dir="rtl">الخبرات</span><span class="ter-ja" lang="ja">経歴</span><span class="ter-ru" lang="ru">Опыт</span><span class="ter-zh" lang="zh">经历</span></h2>
+        <span class="pala-label"><span class="ter-id">pengalaman &amp; pendidikan</span><span class="ter-en">experience &amp; education</span><span class="ter-ar" lang="ar" dir="rtl">خبرة وتعليم</span><span class="ter-ja" lang="ja">経験と教育</span><span class="ter-ru" lang="ru">Опыт и образование</span><span class="ter-zh" lang="zh">经历与教育</span></span>
+      </header>
+
+      <div class="riwayat-grid">
+        <div class="riwayat-panel kisi">
+          <div class="riwayat-kepala">
+            <h3 class="riwayat-judul"><span class="ter-id">Praktik Kerja Lapangan (PKL)</span><span class="ter-en">Internship (PKL)</span><span class="ter-ar" lang="ar" dir="rtl">التدريب العملي (PKL)</span><span class="ter-ja" lang="ja">現場実習（PKL）</span><span class="ter-ru" lang="ru">Производственная практика (PKL)</span><span class="ter-zh" lang="zh">岗位实习（PKL）</span></h3>
+            <span class="riwayat-chip">2025 — 2026</span>
+          </div>
+          <p class="riwayat-sub"><span class="ter-id">Madina Flash · Cabang Pusat</span><span class="ter-en">Madina Flash · Main Branch</span><span class="ter-ar" lang="ar" dir="rtl">مدينا فلاش · الفرع الرئيسي</span><span class="ter-ja" lang="ja">マディーナ・フラッシュ · 本店</span><span class="ter-ru" lang="ru">Madina Flash · Главный филиал</span><span class="ter-zh" lang="zh">Madina Flash · 总店</span></p>
+
+          <ul class="kisi-daftar">
+            <li class="kisi-butir">
+              <a class="kisi-foto" href="#kisi-foto-1" aria-label="Perbesar foto Teknisi Handphone"><img src="images/hp.jpeg" alt="Foto keahlian Teknisi Handphone" width="480" height="360" loading="lazy"></a>
+              <div>
+                <h4 class="kisi-nama"><span class="ter-id">Teknisi Handphone</span><span class="ter-en">Phone Technician</span><span class="ter-ar" lang="ar" dir="rtl">فني الهواتف</span><span class="ter-ja" lang="ja">スマートフォン技術者</span><span class="ter-ru" lang="ru">Техник мобильных телефонов</span><span class="ter-zh" lang="zh">手机维修技术员</span></h4>
+                <p class="kisi-catat"><span class="ter-id">Android &amp; iOS · diagnosa, ganti komponen, penanganan perangkat lunak</span><span class="ter-en">Android &amp; iOS · diagnostics, component replacement, software troubleshooting</span><span class="ter-ar" lang="ar" dir="rtl">أندرويد وآي أو إس · تشخيص، استبدال المكونات، معالجة البرمجيات</span><span class="ter-ja" lang="ja">Android・iOS · 診断、部品交換、ソフトウェアのトラブル対応</span><span class="ter-ru" lang="ru">Android и iOS · диагностика, замена компонентов, устранение ошибок ПО</span><span class="ter-zh" lang="zh">Android与iOS · 诊断、更换元件、软件故障处理</span></p>
+              </div>
+            </li>
+
+            <li class="kisi-butir">
+              <a class="kisi-foto" href="#kisi-foto-2" aria-label="Perbesar foto Teknisi Laptop"><img src="images/laptop.jpeg" alt="Foto keahlian Teknisi Laptop" width="480" height="360" loading="lazy"></a>
+              <div>
+                <h4 class="kisi-nama"><span class="ter-id">Teknisi Laptop</span><span class="ter-en">Laptop Technician</span><span class="ter-ar" lang="ar" dir="rtl">فني الحواسيب المحمولة</span><span class="ter-ja" lang="ja">ノートパソコン技術者</span><span class="ter-ru" lang="ru">Техник ноутбуков</span><span class="ter-zh" lang="zh">笔记本维修技术员</span></h4>
+                <p class="kisi-catat"><span class="ter-id">Servis laptop · diagnosa dasar, pembersihan, instalasi ulang sistem operasi (tahap amatir)</span><span class="ter-en">Laptop repair · basic diagnostics, cleaning, OS reinstallation (amateur level)</span><span class="ter-ar" lang="ar" dir="rtl">صيانة الحواسيب · تشخيص أساسي، تنظيف، إعادة تثبيت نظام التشغيل (مستوى مبتدئ)</span><span class="ter-ja" lang="ja">ノートPCの修理 · 基本診断、クリーニング、OSの再インストール（初級レベル）</span><span class="ter-ru" lang="ru">Ремонт ноутбуков · базовая диагностика, чистка, переустановка ОС (любительский уровень)</span><span class="ter-zh" lang="zh">笔记本维修 · 基础诊断、清洁、重装系统（入门水平）</span></p>
+              </div>
+            </li>
+
+            <li class="kisi-butir">
+              <a class="kisi-foto" href="#kisi-foto-3" aria-label="Perbesar foto Pelayanan Pelanggan dan Public Speaking"><img src="images/admin.jpeg" alt="Foto keahlian Pelayanan Pelanggan dan Public Speaking" width="480" height="360" loading="lazy"></a>
+              <div>
+                <h4 class="kisi-nama"><span class="ter-id">Pelayanan Pelanggan &amp; Public Speaking</span><span class="ter-en">Customer Service &amp; Public Speaking</span><span class="ter-ar" lang="ar" dir="rtl">خدمة العملاء والتحدث أمام الجمهور</span><span class="ter-ja" lang="ja">顧客対応とスピーチ</span><span class="ter-ru" lang="ru">Обслуживание клиентов и публичные выступления</span><span class="ter-zh" lang="zh">客户服务与公众演讲</span></h4>
+                <p class="kisi-catat"><span class="ter-id">Menyambut pelanggan, menjelaskan proses servis, komunikasi yang jelas dan ramah</span><span class="ter-en">Greeting customers, explaining the repair process, clear and friendly communication</span><span class="ter-ar" lang="ar" dir="rtl">استقبال العملاء، شرح عملية الصيانة، تواصل واضح وودود</span><span class="ter-ja" lang="ja">顧客を迎え、修理の流れを説明し、明確で親しみやすいコミュニケーションを行います。</span><span class="ter-ru" lang="ru">Приветствую клиентов, объясняю процесс ремонта, общаюсь ясно и дружелюбно.</span><span class="ter-zh" lang="zh">接待客户、说明维修流程，保持清晰友好的沟通。</span></p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="kisi-cahaya" id="kisi-foto-1" role="dialog" aria-label="Foto Teknisi Handphone">
+            <a class="kisi-cahaya-tutup" href="#riwayat" aria-label="Tutup foto">×</a>
+            <img src="images/hp.jpeg" alt="Foto keahlian Teknisi Handphone">
+          </div>
+          <div class="kisi-cahaya" id="kisi-foto-2" role="dialog" aria-label="Foto Teknisi Laptop">
+            <a class="kisi-cahaya-tutup" href="#riwayat" aria-label="Tutup foto">×</a>
+            <img src="images/laptop.jpeg" alt="Foto keahlian Teknisi Laptop">
+          </div>
+          <div class="kisi-cahaya" id="kisi-foto-3" role="dialog" aria-label="Foto Pelayanan Pelanggan dan Public Speaking">
+            <a class="kisi-cahaya-tutup" href="#riwayat" aria-label="Tutup foto">×</a>
+            <img src="images/admin.jpeg" alt="Foto keahlian Pelayanan Pelanggan dan Public Speaking">
+          </div>
+        </div>
+
+        <aside class="riwayat-panel pendidikan" aria-label="Riwayat pendidikan">
+          <div class="riwayat-kepala">
+            <h3 class="riwayat-judul"><span class="ter-id">Riwayat Pendidikan</span><span class="ter-en">Education</span><span class="ter-ar" lang="ar" dir="rtl">التعليم</span><span class="ter-ja" lang="ja">学歴</span><span class="ter-ru" lang="ru">Образование</span><span class="ter-zh" lang="zh">教育经历</span></h3>
+            <span class="riwayat-chip"><span class="ter-id">Formal</span><span class="ter-en">Formal</span><span class="ter-ar" lang="ar" dir="rtl">رسمي</span><span class="ter-ja" lang="ja">正規</span><span class="ter-ru" lang="ru">Официальное</span><span class="ter-zh" lang="zh">正规</span></span>
+          </div>
+
+          <ol class="pendidikan-daftar">
+            <li class="pendidikan-butir">
+              <img class="pendidikan-logo" src="images/sd-logo.png" alt="Logo SDN Palasari 02 Cileungsi" width="320" height="320" loading="lazy">
+              <p class="pendidikan-nama">SDN Palasari 02 Cileungsi</p>
+            </li>
+            <li class="pendidikan-butir">
+              <img class="pendidikan-logo" src="images/smp-logo.png" alt="Logo SMPN 02 Cileungsi" width="320" height="320" loading="lazy">
+              <p class="pendidikan-nama">SMPN 02 Cileungsi</p>
+            </li>
+            <li class="pendidikan-butir">
+              <img class="pendidikan-logo" src="images/smk-logo.png" alt="Logo SMK Alhadiid 1 Cileungsi" width="320" height="320" loading="lazy">
+              <p class="pendidikan-nama">SMK Alhadiid 1 Cileungsi</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 KONTAK ============ -->
+  <section class="seksi seksi-kontak" id="kontak">
+    <div class="wadah">
+      <header class="pala">
+        <span class="pala-nomor">05</span>
+        <h2><span class="ter-id">Kontak</span><span class="ter-en">Contact</span><span class="ter-ar" lang="ar" dir="rtl">تواصل</span><span class="ter-ja" lang="ja">連絡先</span><span class="ter-ru" lang="ru">Контакты</span><span class="ter-zh" lang="zh">联系</span></h2>
+        <span class="pala-label"><span class="ter-id">Surat-menyurat</span><span class="ter-en">Correspondence</span><span class="ter-ar" lang="ar" dir="rtl">المراسلة</span><span class="ter-ja" lang="ja">メール・手紙</span><span class="ter-ru" lang="ru">Переписка</span><span class="ter-zh" lang="zh">通信方式</span></span>
+      </header>
+
+      <div class="kontak-grid">
+        <section class="kontak-panel kontak-intro">
+          <p class="kontak-label"><span class="ter-id">// Mari bicara</span><span class="ter-en">// Let's talk</span><span class="ter-ar" lang="ar" dir="rtl">// لنتم الحديث</span><span class="ter-ja" lang="ja">// 話しましょう</span><span class="ter-ru" lang="ru">// Давайте поговорим</span><span class="ter-zh" lang="zh">// 聊聊吧</span></p>
+          <h2 class="kontak-besar"><span class="ter-id">Mari membangun sesuatu yang <em>bertahan</em>.</span><span class="ter-en">Let's build something that <em>lasts</em>.</span><span class="ter-ar" lang="ar" dir="rtl">لنبنِ شيئاً <em>يدوم</em>.</span><span class="ter-ja" lang="ja"><em>長く残る</em>ものを作りましょう。</span><span class="ter-ru" lang="ru">Давайте создадим что-то, что <em>останется надолго</em>.</span><span class="ter-zh" lang="zh">让我们一起创造<em>经得起时间考验</em>的东西。</span></h2>
+          <p class="kontak-catat"><span class="ter-id">Terbuka untuk pekerjaan lepas, konsultasi singkat, atau sekadar bertukar pikiran soal antarmuka. Balasan biasanya dalam 24 jam.</span><span class="ter-en">Open to freelance work, a quick consultation, or simply exchanging ideas about interfaces. I usually reply within 24 hours.</span><span class="ter-ar" lang="ar" dir="rtl">متاح للعمل الحر، أو استشارة سريعة، أو مجرد تبادل الأفكار حول الواجهات. أرد عادةً خلال ٢٤ ساعة.</span><span class="ter-ja" lang="ja">フリーランスの仕事、短いご相談、インターフェースに関する意見交換などを歓迎します。返信は通常24時間以内です。</span><span class="ter-ru" lang="ru">Открыт для фриланса, кратких консультаций и обмена идеями об интерфейсах. Обычно отвечаю в течение 24 часов.</span><span class="ter-zh" lang="zh">欢迎自由职业、简短咨询或交流界面设计想法。通常在24小时内回复。</span></p>
+          <a class="kontak-email" href="mailto:faizarya.stt@gmail.com">faizarya.stt@gmail.com <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <div class="kontak-saluran">
+          <a class="saluran saluran-utama" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=faizarya.stt@gmail.com" target="_blank" rel="noopener">
+            <span class="saluran-ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span class="saluran-teks"><small><span class="ter-id">Kirim pesan via</span><span class="ter-en">Send a message via</span><span class="ter-ar" lang="ar" dir="rtl">أرسل رسالة عبر</span><span class="ter-ja" lang="ja">メールで送る</span><span class="ter-ru" lang="ru">Отправить через</span><span class="ter-zh" lang="zh">通过以下方式联系</span></small><strong>Gmail</strong></span>
+            <span class="saluran-panah" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="saluran saluran-gh" href="https://github.com/aryawebhost" target="_blank" rel="noopener">
+            <span class="saluran-ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </span>
+            <span class="saluran-teks"><small><span class="ter-id">Kode &amp; proyek</span><span class="ter-en">Code &amp; projects</span><span class="ter-ar" lang="ar" dir="rtl">الشفرة والمشاريع</span><span class="ter-ja" lang="ja">コードとプロジェクト</span><span class="ter-ru" lang="ru">Код и проекты</span><span class="ter-zh" lang="zh">代码与项目</span></small><strong>GitHub</strong></span>
+            <span class="saluran-panah" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="saluran saluran-ig" href="https://instagram.com/faizarystya" target="_blank" rel="noopener">
+            <span class="saluran-ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0m0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881"/></svg>
+            </span>
+            <span class="saluran-teks"><small><span class="ter-id">Update harian</span><span class="ter-en">Daily updates</span><span class="ter-ar" lang="ar" dir="rtl">تحديثات يومية</span><span class="ter-ja" lang="ja">毎日の更新</span><span class="ter-ru" lang="ru">Ежедневные обновления</span><span class="ter-zh" lang="zh">每日动态</span></small><strong>Instagram</strong></span>
+            <span class="saluran-panah" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <form class="kontak-panel form-kontak" action="mailto:faizarya.stt@gmail.com" method="post" enctype="text/plain">
+          <div class="riwayat-kepala">
+            <p class="form-judul"><span class="ter-id">// Kirim pesan</span><span class="ter-en">// Send a message</span><span class="ter-ar" lang="ar" dir="rtl">// أرسل رسالة</span><span class="ter-ja" lang="ja">// メッセージを送る</span><span class="ter-ru" lang="ru">// Отправить сообщение</span><span class="ter-zh" lang="zh">// 发送消息</span></p>
+            <span class="riwayat-chip">Email</span>
+          </div>
+          <div class="form-baris">
+            <label><span class="ter-id">Nama</span><span class="ter-en">Name</span><span class="ter-ar" lang="ar" dir="rtl">الاسم</span><span class="ter-ja" lang="ja">お名前</span><span class="ter-ru" lang="ru">Имя</span><span class="ter-zh" lang="zh">姓名</span>
+              <input type="text" name="nama" autocomplete="name" required>
+            </label>
+            <label>Email
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+          </div>
+          <label><span class="ter-id">Pesan</span><span class="ter-en">Message</span><span class="ter-ar" lang="ar" dir="rtl">الرسالة</span><span class="ter-ja" lang="ja">メッセージ</span><span class="ter-ru" lang="ru">Сообщение</span><span class="ter-zh" lang="zh">消息</span>
+            <textarea name="pesan" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="tombol"><span class="ter-id">Kirim pesan</span><span class="ter-en">Send message</span><span class="ter-ar" lang="ar" dir="rtl">إرسال الرسالة</span><span class="ter-ja" lang="ja">送信</span><span class="ter-ru" lang="ru">Отправить</span><span class="ter-zh" lang="zh">发送</span> <span aria-hidden="true">→</span></button>
+          <p class="form-catat"><span class="ter-id">Formulir ini membuka aplikasi email Anda — tidak ada data yang dikirim atau disimpan di server.</span><span class="ter-en">This form opens your email app — no data is sent to or stored on a server.</span><span class="ter-ar" lang="ar" dir="rtl">يفتح هذا النموذج تطبيق البريد لديك — لا تُرسل البيانات ولا تُخزّن على أي خادم.</span><span class="ter-ja" lang="ja">このフォームはメールアプリを開きます。データはサーバーに送信または保存されません。</span><span class="ter-ru" lang="ru">Эта форма открывает ваше почтовое приложение — данные не отправляются и не сохраняются на сервере.</span><span class="ter-zh" lang="zh">此表单会打开您的邮件应用——数据不会发送或存储在服务器上。</span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="kaki">
+  <div class="wadah kaki-isi">
+    <span>© 2026 Faiz Aryasatya</span>
+    <span><span class="ter-id">Website portofolio</span><span class="ter-en">Portfolio website</span><span class="ter-ar" lang="ar" dir="rtl">موقع بورتفوليو</span><span class="ter-ja" lang="ja">ポートフォリオサイト</span><span class="ter-ru" lang="ru">Сайт-портфолио</span><span class="ter-zh" lang="zh">作品集网站</span></span>
+    <a href="#atas"><span class="ter-id">Kembali ke atas</span><span class="ter-en">Back to top</span><span class="ter-ar" lang="ar" dir="rtl">العودة إلى الأعلى</span><span class="ter-ja" lang="ja">トップへ戻る</span><span class="ter-ru" lang="ru">Наверх</span><span class="ter-zh" lang="zh">返回顶部</span> ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

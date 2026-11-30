@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <rect width="480" height="360" fill="#eef2ef"/>
+  <rect x="10" y="10" width="460" height="340" rx="10" fill="none" stroke="#0e7a5f" stroke-width="3" stroke-dasharray="12 8" opacity=".55"/>
+  <g fill="#0e7a5f" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text x="240" y="148" font-size="26" font-weight="700" letter-spacing="6">FOTO</text>
+    <text x="240" y="190" font-size="18" font-weight="600">Pelayanan Pelanggan</text>
+    <text x="240" y="214" font-size="18" font-weight="600">&amp; Public Speaking</text>
+    <text x="240" y="248" font-size="14" opacity=".7">placeholder · ganti dengan foto asli</text>
+  </g>
+</svg>
